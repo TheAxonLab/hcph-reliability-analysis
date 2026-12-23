@@ -22,8 +22,8 @@
 #   PARTICIPANT_PREFIX  registered patient-id prefix used to parse the session   [sub-2022_11_07_]
 #   SUBJECT             BIDS subject label                                        [001]
 #   BIDS_ROOT           dataset root / HeuDiConv output dir                       [/data/datasets/hcph]
-#   SOPS_ROOT           local clone of this SOPs repository                       [$HOME/workspace/hcph-sops]
-#   HEURISTIC           HeuDiConv heuristic file                                  [$SOPS_ROOT/code/heudiconv/reproin.py]
+#   CODE_ROOT           local clone of this repository                            [the one that holds this script]
+#   HEURISTIC           HeuDiConv heuristic file                                  [$CODE_ROOT/heudiconv/reproin.py]
 #   PYBIDS              pybids executable                                         [pybids]
 #   DATASET_BRANCH      default branch of the dataset repository                  [master]
 #   ISSUE_REPO          repo holding the per-session "scan" issues               [TheAxonLab/hcph-dataset]
@@ -43,8 +43,8 @@ fi
 : "${PARTICIPANT_PREFIX:=sub-2022_11_07_}"
 : "${SUBJECT:=001}"
 : "${BIDS_ROOT:=/data/datasets/hcph}"
-: "${SOPS_ROOT:=$HOME/workspace/hcph-sops}"
-: "${HEURISTIC:=${SOPS_ROOT}/code/heudiconv/reproin.py}"
+: "${CODE_ROOT:=$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )}"
+: "${HEURISTIC:=${CODE_ROOT}/heudiconv/reproin.py}"
 : "${PYBIDS:=pybids}"
 : "${DATASET_BRANCH:=master}"
 : "${ISSUE_REPO:=TheAxonLab/hcph-dataset}"
